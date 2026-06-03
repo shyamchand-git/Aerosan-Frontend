@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Social Enterprise Nepal | Impact Projects — Elegant Modal Design</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e9eef5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Main projects container */
+    .projects-container {
+      max-width: 1400px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 30px 55px -20px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .projects-header {
+      padding: 2rem 2.5rem 1rem 2.5rem;
+      border-bottom: 1px solid #eef2f8;
+      background: #ffffff;
+    }
+
+    .funding-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .funding-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .badge {
+      background: #f1f5f9;
+      padding: 0.5rem 1.3rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge.grand {
+      background: #eef2ff;
+      border-left: 3px solid #1d4ed8;
+    }
+
+    .badge.stone {
+      background: #ecfdf5;
+      border-left: 3px solid #0f6e3f;
+    }
+
+    .click-hint {
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #f8fafc;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      color: #3b5b8c;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-section h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #133c5e, #2b6c8f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subhead {
+      color: #4a627a;
+      margin-top: 0.5rem;
+      border-left: 3px solid #2c7da0;
+      padding-left: 1rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 2.5rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #eef2f8;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 38px -14px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .project-card:hover .card-image img {
+      transform: scale(1.03);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .project-icon {
+      display: inline-flex;
+      background: #eef6fc;
+      width: 46px;
+      height: 46px;
+      border-radius: 30px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: #2c7da0;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #0f2b3f;
+    }
+
+    .project-description {
+      font-size: 0.9rem;
+      color: #2c3e4e;
+      line-height: 1.5;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #2c7da0;
+      background: #f0f7fc;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+    }
+
+    /* ========== MODAL DESIGN — ATTRACTIVE, MODERN, INSPIRED BY SCREENSHOT ========== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 25, 47, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Beautiful modal card — elegant, spacious, with subtle shadow */
+    .modal-container {
+      max-width: 680px;
+      width: 90%;
+      background: #ffffff;
+      border-radius: 2rem;
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+
+    /* Hero image area inside modal (optional to match content) */
+    .modal-hero {
+      width: 100%;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .modal-hero .hero-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      padding: 1rem;
+    }
+
+    .modal-hero .hero-overlay h2 {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    /* Content area with nice spacing */
+    .modal-content {
+      padding: 2rem 2rem 1.8rem 2rem;
+    }
+
+    /* Style like the screenshot: clean bullet points, badges, metrics */
+    .project-detail-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #133c5e;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-detail-title i {
+      background: #eef2ff;
+      padding: 10px;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      color: #1d4ed8;
+    }
+
+    .detail-badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 1rem 0 1.5rem 0;
+    }
+
+    .funding-tag {
+      background: #eef2ff;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1e40af;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .milestone-chip {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Description blocks inspired by screenshot */
+    .highlight-block {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border-left: 4px solid #2c7da0;
+    }
+
+    .highlight-block p {
+      margin-bottom: 0.5rem;
+      line-height: 1.55;
+      color: #1f2e46;
+    }
+
+    .milestone-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .milestone-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #2c3e50;
+    }
+
+    .milestone-list li i {
+      width: 24px;
+      color: #2c7da0;
+      font-size: 1.1rem;
+    }
+
+    .image-gallery-note {
+      background: #fefce8;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #854d0e;
+      margin-top: 1rem;
+    }
+
+    .support-footer {
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e9edf2;
+      font-size: 0.85rem;
+      color: #5b6e8c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .close-modal-btn {
+      background: #1f3b4c;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-modal-btn:hover {
+      background: #0f2b3f;
+      transform: scale(0.98);
+    }
+
+    .projects-footer {
+      background: #fbfdfe;
+      border-top: 1px solid #eef2f8;
+      padding: 1rem 2.5rem 1.5rem;
+      font-size: 0.75rem;
+      color: #7c8ba0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .modal-content {
+        padding: 1.5rem;
+      }
+      .project-detail-title {
+        font-size: 1.6rem;
+      }
+      .modal-hero {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="projects-container">
+  <div class="projects-header">
+    <div class="funding-row">
+      <div class="funding-badges">
+        <span class="badge grand"><i class="fas fa-hand-holding-heart"></i> Grand Challenges Canada</span>
+        <span class="badge stone"><i class="fas fa-tree"></i> Stone Family Foundation</span>
+      </div>
+      <div class="click-hint">
+        <i class="fas fa-mouse-pointer"></i> Click items to learn more
+      </div>
+    </div>
+    <div class="title-section">
+      <h1>🌱 Current Projects</h1>
+      <div class="subhead">Generous funding from Grand Challenges Canada & Stone Family Foundation — Catalyzing social innovation in Nepal</div>
+    </div>
+  </div>
+
+  <div class="projects-grid">
+    <!-- 5 project cards (simplified preview) -->
+    <div class="project-card" data-project="social-nepal">
+      <div class="card-image"><img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Social Enterprise"></div>
+      <div class="card-content">
+        <div class="project-icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <h3 class="project-title">Social Enterprise Nepal</h3>
+        <p class="project-description">Incubating grassroots ventures for safe water, sanitation & renewable energy.</p>
+        <div class="learn-more">Click to explore <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+    <div class="project-card" data-project="sanitation-coop">
+      <div class="card-image"><img src="https://images.pexels.com/photos/6957865/pexels-photo-6957865.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sanitation Coop"></div>
+      <div class="card-content">
+        <div class="project-icon"><i class="fas fa-hands-helping"></i></div>
+        <h3 class="project-title">Sanitation Worker's Coop</h3>
+        <p class="project-description">Dignity, PPE, fair wages & collective ownership for sanitation heroes.</p>
+        <div class="learn-more">Click to explore <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+    <div class="project-card" data-project="waste-value">
+      <div class="card-image"><img src="https://images.pexels.com/photos/4458478/pexels-photo-4458478.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Waste to Value"></div>
+      <div class="card-content">
+        <div class="project-icon"><i class="fas fa-recycle"></i></div>
+        <h3 class="project-title">Waste to Value</h3>
+        <p class="project-description">Circular economy hubs turning waste into compost & upcycled products.</p>
+        <div class="learn-more">Click to explore <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+    <div class="project-card" data-project="gender-strategy">
+      <div class="card-image"><img src="https://images.pexels.com/photos/6646967/pexels-photo-6646967.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gender Strategy"></div>
+      <div class="card-content">
+        <div class="project-icon"><i class="fas fa-venus-mars"></i></div>
+        <h3 class="project-title">Gender Strategy</h3>
+        <p class="project-description">Transformative approaches for women's leadership in WASH governance.</p>
+        <div class="learn-more">Click to explore <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+    <div class="project-card" data-project="health-hygiene">
+      <div class="card-image"><img src="https://images.pexels.com/photos/6686982/pexels-photo-6686982.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Health & Hygiene"></div>
+      <div class="card-content">
+        <div class="project-icon"><i class="fas fa-hand-holding-medical"></i></div>
+        <h3 class="project-title">Health and Hygiene</h3>
+        <p class="project-description">Community-led sanitation, MHM, and infection prevention campaigns.</p>
+        <div class="learn-more">Click to explore <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="projects-footer">
+    <span><i class="far fa-lightbulb"></i> Grand Challenges Canada & Stone Family Foundation — bold ideas</span>
+    <span><i class="far fa-hand-pointer"></i> Tap any card for detailed impact story</span>
+  </div>
+</div>
+
+<!-- MODAL — ATTRACTIVE REDESIGN inspired by the screenshot: elegant, metric-focused, beautiful -->
+<div id="detailModal" class="modal-overlay">
+  <div class="modal-container">
+    <!-- Dynamic hero image (changes per project) -->
+    <div id="modalHero" class="modal-hero" style="background-image: url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800'); background-size: cover;">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="modal-content">
+      <div class="project-detail-title">
+        <i id="modalIcon" class="fas fa-hand-holding-heart"></i>
+        <span id="modalMainTitle">Social Enterprise Nepal</span>
+      </div>
+      <div class="detail-badge-container" id="badgeContainer"></div>
+      
+      <!-- Main description area with systemic transformation block -->
+      <div id="modalHighlight" class="highlight-block">
+        <p><strong>⚡ Systemic market-based transformation</strong><br>Social Enterprise Nepal accelerates local social ventures focusing on safe water, renewable energy, and sanitation services. The project incubates 25+ grassroots enterprises, providing technical assistance, seed capital and peer networks. Over 65,000 people reached in peri-urban and rural areas across 7 districts.</p>
+      </div>
+      
+      <!-- Funding & partners -->
+      <div id="fundingPartnersBlock" style="margin: 1rem 0 1rem 0;">
+        <p><i class="fas fa-handshake" style="color:#2c7da0; width: 24px;"></i> <strong>Funding partners</strong>: Grand Challenges Canada (Innovation Boost) + Stone Family Foundation’s Enterprise Development Fund.</p>
+      </div>
+      
+      <!-- Key milestones (dynamic list) -->
+      <div style="margin: 1.2rem 0;">
+        <h4 style="font-weight: 700; margin-bottom: 0.8rem; color: #133c5e;"><i class="fas fa-chart-simple"></i> Key Milestones</h4>
+        <ul id="milestonesList" class="milestone-list">
+          <li><i class="fas fa-chart-line"></i> 42% increase in sanitation access</li>
+          <li><i class="fas fa-briefcase"></i> 185 green jobs created</li>
+          <li><i class="fas fa-store"></i> 4 new circular economy micro-franchises launched</li>
+        </ul>
+      </div>
+      
+      <!-- Image note (as per screenshot style) -->
+      <div id="imageNote" class="image-gallery-note">
+        <i class="fas fa-images"></i> Images: Community training & WASH enterprise visit
+      </div>
+      
+      <!-- Support footer + close button unified -->
+      <div class="support-footer">
+        <span><i class="fas fa-heart" style="color:#c2410c;"></i> With generous support from Grand Challenges Canada & Stone Family Foundation</span>
+        <button id="closeModalMainBtn" class="close-modal-btn"><i class="fas fa-times"></i> Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Detailed data for each project (based on provided screenshot & extended)
+  const projectsDetailed = {
+    "social-nepal": {
+      title: "Social Enterprise Nepal",
+      icon: "fas fa-hand-holding-heart",
+      heroImage: "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800",
+      highlight: "<strong>⚡ Systemic market-based transformation</strong><br>Social Enterprise Nepal accelerates local social ventures focusing on safe water, renewable energy, and sanitation services. The project incubates 25+ grassroots enterprises, providing technical assistance, seed capital and peer networks. Over 65,000 people reached in peri-urban and rural areas across 7 districts.",
+      funding: "Grand Challenges Canada (Innovation Boost) + Stone Family Foundation’s Enterprise Development Fund.",
+      milestones: [
+        "42% increase in sanitation access",
+        "185 green jobs created",
+        "4 new circular economy micro-franchises launched"
+      ],
+      imageNote: "Images: Community training & WASH enterprise visit",
+      badges: ["Market-based transformation", "25+ enterprises", "65k+ beneficiaries"]
+    },
+    "sanitation-coop": {
+      title: "Sanitation Worker's Coop",
+      icon: "fas fa-hands-helping",
+      heroImage: "https://images.pexels.com/photos/6957865/pexels-photo-6957865.jpeg?auto=compress&cs=tinysrgb&w=800",
+      highlight: "<strong>🧹 Dignity, safety, and fair wages for sanitation heroes</strong><br>This cooperative model unites informal waste workers and septic tank cleaners. Members receive PPE, health insurance, legal identity, and access to micro-credit. The Coop now operates a desludging service with locally manufactured equipment, reducing occupational hazards.",
+      funding: "Stone Family Foundation’s ‘Decent Work for All’ initiative + Grand Challenges Canada social protection research.",
+      milestones: [
+        "410 active members (38% women)",
+        "300% increase in average monthly income",
+        "Zero severe accidents in past 12 months"
+      ],
+      imageNote: "Images: Coop meeting & PPE distribution",
+      badges: ["Decent work", "Formal recognition", "Health insurance"]
+    },
+    "waste-value": {
+      title: "Waste to Value",
+      icon: "fas fa-recycle",
+      heroImage: "https://images.pexels.com/photos/4458478/pexels-photo-4458478.jpeg?auto=compress&cs=tinysrgb&w=800",
+      highlight: "<strong>♻️ From landfill to livelihood — circular innovation hubs</strong><br>This project establishes decentralized recycling units that convert plastic waste into construction tiles, organic waste into high-grade compost, and textile waste into upcycled products. Women-led self-help groups manage the value chain, earning stable income.",
+      funding: "Grand Challenges Canada Circular Economy Transition Grant + Stone Family Foundation technical assistance.",
+      milestones: [
+        "670+ tons of waste diverted from landfills",
+        "220 MT CO2e mitigated",
+        "135 direct green jobs created"
+      ],
+      imageNote: "Images: Upcycling facility & waste sorting center",
+      badges: ["Circular economy", "Women-led", "Low-carbon"]
+    },
+    "gender-strategy": {
+      title: "Gender Strategy",
+      icon: "fas fa-venus-mars",
+      heroImage: "https://images.pexels.com/photos/6646967/pexels-photo-6646967.jpeg?auto=compress&cs=tinysrgb&w=800",
+      highlight: "<strong>🚺 Gender-transformative action across all interventions</strong><br>A flagship strategy integrating gender equity from design to monitoring. It fosters women’s representation in water user committees, cooperative leadership, and waste enterprise boards. Dedicated ‘Gender equity labs’ address social norms and provide micro-grants for women entrepreneurs.",
+      funding: "Stone Family Foundation’s Gender Equity Fund & Grand Challenges Canada’s 'Equality by Design' program.",
+      milestones: [
+        "54% women participation in decision-making bodies",
+        "230+ women trained in financial literacy",
+        "18 GBV-response protocols adopted"
+      ],
+      imageNote: "Images: Gender equity lab & leadership workshop",
+      badges: ["Gender equity", "Leadership", "Social norms shift"]
+    },
+    "health-hygiene": {
+      title: "Health and Hygiene",
+      icon: "fas fa-hand-holding-medical",
+      heroImage: "https://images.pexels.com/photos/6686982/pexels-photo-6686982.jpeg?auto=compress&cs=tinysrgb&w=800",
+      highlight: "<strong>🧼 Sustainable behavior change & WASH resilience</strong><br>Reaching schools, health posts and informal settlements with hygiene infrastructure, handwashing campaigns, and menstrual hygiene management. The project integrates COVID-resilient protocols and diarrhea prevention in Province 2 and Madhesh.",
+      funding: "Grand Challenges Canada’s Stars in Global Health + Nepal Ministry of Water Supply collaboration.",
+      milestones: [
+        "315+ hygiene clubs established",
+        "12,000+ adolescents trained on MHM",
+        "40 handwashing stations constructed"
+      ],
+      imageNote: "Images: School hygiene session & handwashing station",
+      badges: ["Behavior change", "MHM", "Infection prevention"]
+    }
+  };
+
+  // DOM elements
+  const modalOverlay = document.getElementById('detailModal');
+  const modalHero = document.getElementById('modalHero');
+  const modalIconSpan = document.getElementById('modalIcon');
+  const modalMainTitle = document.getElementById('modalMainTitle');
+  const badgeContainer = document.getElementById('badgeContainer');
+  const modalHighlight = document.getElementById('modalHighlight');
+  const fundingPartnersBlock = document.getElementById('fundingPartnersBlock');
+  const milestonesList = document.getElementById('milestonesList');
+  const imageNoteDiv = document.getElementById('imageNote');
+  const closeModalBtn = document.getElementById('closeModalMainBtn');
+
+  // Function to open modal with attractive redesign content
+  function openProjectModal(projectId) {
+    const data = projectsDetailed[projectId];
+    if (!data) return;
+
+    // Set hero image
+    modalHero.style.backgroundImage = `url('${data.heroImage}')`;
+    modalHero.style.backgroundSize = "cover";
+    modalHero.style.backgroundPosition = "center 30%";
+    
+    // Set icon & title
+    modalIconSpan.className = data.icon;
+    modalMainTitle.innerText = data.title;
+    
+    // Set badges (chips)
+    badgeContainer.innerHTML = '';
+    data.badges.forEach(b => {
+      const chip = document.createElement('span');
+      chip.className = 'funding-tag';
+      chip.innerHTML = `<i class="fas fa-tag"></i> ${b}`;
+      badgeContainer.appendChild(chip);
+    });
+    
+    // Highlight description
+    modalHighlight.innerHTML = `<p>${data.highlight}</p>`;
+    
+    // Funding partners
+    fundingPartnersBlock.innerHTML = `<p><i class="fas fa-handshake" style="color:#2c7da0; width:24px;"></i> <strong>Funding partners</strong>: ${data.funding}</p>`;
+    
+    // Milestones list
+    milestonesList.innerHTML = '';
+    data.milestones.forEach(m => {
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="fas fa-check-circle"></i> ${m}`;
+      milestonesList.appendChild(li);
+    });
+    
+    // Image note text
+    imageNoteDiv.innerHTML = `<i class="fas fa-images"></i> ${data.imageNote}`;
+    
+    // Show modal with animation
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Event listeners for project cards
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const projectKey = card.getAttribute('data-project');
+      if (projectKey && projectsDetailed[projectKey]) {
+        openProjectModal(projectKey);
+      } else {
+        openProjectModal('social-nepal');
+      }
+    });
+    // Accessibility
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+  // Close modal events
+  closeModalBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+  });
+</script>
+</body>
+</html>

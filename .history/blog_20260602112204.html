@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description"
+            content="Aerosac -Public Restroom ">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <title>Aerosac -Public Restroom</title>
+
+        <link rel="icon" href="img/core-img/logo.avif">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="css/custom-override.css">
+        <style>
+        /* Google Fonts Integration */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #0284c7;        /* Clean Water Blue */
+    --primary-hover: #0369a1;
+    --accent: #10b981;         /* Ecological/Sanitation Green */
+    --text-dark: #1e293b;      /* Slate 800 */
+    --text-muted: #64748b;     /* Slate 500 */
+    --bg-light: #f8fafc;       /* Ultra clean off-white background */
+    --card-bg: #ffffff;
+    --radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+/* Header Styling */
+.blog-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.blog-header .sub-title {
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.blog-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.blog-header p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+    font-size: 1.1rem;
+}
+
+/* modern search and category wrapper */
+.filter-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 1rem;
+}
+
+.categories {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: #e0f2fe;
+    color: var(--primary);
+}
+
+.search-box {
+    position: relative;
+    width: 280px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 30px;
+    outline: none;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #bae6fd;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+/* Grid layout change from standard 3-column inline cards */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* Card Improvements */
+.blog-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    border: 1px solid #f1f5f9;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.blog-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-image .tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    color: var(--text-dark);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.card-content {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.card-meta i {
+    color: var(--primary);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+}
+
+.card-title a {
+    color: #0f172a;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.card-title a:hover {
+    color: var(--primary);
+}
+
+.card-excerpt {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Stylized No-Image Text Post */
+.text-featured {
+    background: linear-gradient(145deg, #ffffff, #f0fdf4); /* Subtle organic gradient hint */
+    border-left: 4px solid var(--accent);
+}
+
+.text-featured .card-content {
+    justify-content: space-between;
+}
+
+/* Footer & Interaction Controls */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.25rem;
+    border-top: 1px solid #f1f5f9;
+    margin-top: auto;
+}
+
+.engagement {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.engagement span i {
+    margin-right: 4px;
+}
+
+.like-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.like-btn:hover {
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+.like-btn.liked {
+    color: #ef4444;
+}
+
+/* Responsiveness tweaks */
+@media (max-width: 768px) {
+    .filter-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search-box {
+        width: 100%;
+    }
+    .categories {
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 0.5rem;
+    }
+}
+    </style>
+
+    </head>
+    
+    <body>
+        <!-- Preloader -->
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div
+                class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+        </div>
+
+        <!-- ===== NAVBAR (single dark bar, logo left, nav center, CTA right) ===== -->
+        <header class="ve-header" id="ve-sticky">
+            <div class="container-fluid ve-nav-wrap">
+                <!-- Logo -->
+                <div class="ve-logo">
+                    <a href="index.html">
+                        <div class="logo"><img src="img/core-img/logo.avif" alt width="20%" ></div>
+                               
+                    </a>
+                </div>
+
+                <!-- Nav Links -->
+                <nav class="ve-nav">
+                    <ul>
+                      <li><a href="index.html" class="active">Home</a></li>
+                       <li><a href="post.html">Modal</a></li>
+                            <ul class="ve-dropdown">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="services.html">Our
+                                        Services</a></li>
+                                <li><a href="elements.html">UI Elements</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                       
+                       
+                        <li><a href="team.html">Teams</a></li>
+                         <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- CTA -->
+                <div class="ve-nav-cta">
+                    <a href="contact.html" class="ve-cta-btn">Get Started <i
+                            class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button class="ve-toggler" id="ve-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="ve-mobile-menu" id="ve-mobile-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="#">Solutions</a></li>
+                    <li><a href="post.html">Insights</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </header>
+
+     <section class="blog-section">
+        <div class="container">
+            
+            <!-- Section Header -->
+            <div class="blog-header">
+                <span class="sub-title">Stay Updated</span>
+                <h2>News & Media Hub</h2>
+                <p>Discover our latest innovations, community impacts, and stories from the ground as we reinvent public sanitation.</p>
+                
+                <!-- Category Filter Controls -->
+                <div class="filter-wrapper">
+                    <div class="categories">
+                        <button class="filter-btn active">All Posts</button>
+                        <button class="filter-btn">News & Media</button>
+                        <button class="filter-btn">Research & Data</button>
+                        <button class="filter-btn">Community Stories</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search articles...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+            </div>
+
+          <!-- Expanded Blog Post Grid -->
+            <div class="blog-grid">
+                
+                <!-- Card 1: Award -->
+                <article class="blog-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="UN Recognition Event">
+                        <span class="tag">Award</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="author"><i class="far fa-user"></i> Dianna Marini</span>
+                            <span class="date"><i class="far fa-calendar-alt"></i> Aug 24, 2020</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 1 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">AEROSAN wins United Nations recognition for top innovations toward...</a>
+                        </h3>
+                        <p class="card-excerpt">We are incredibly honored to receive global recognition for our sustainable circular-economy sanitation solutions...</p>
+                        <div class="card-footer">
+                            <div class="engagement">
+                                <span><i class="far fa-eye"></i> 184</span>
+                                <span><i class="far fa-comment"></i> 0</span>
+                            </div>
+                            <button class="like-btn" aria-label="Like post"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Community -->
+                <article class="blog-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=600&q=80" alt="Mother and child smiling">
+                        <span class="tag">Community</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="author"><i class="far fa-user"></i> Dianna Marini</span>
+                            <span class="date"><i class="far fa-calendar-alt"></i> May 11, 2020</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 2 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">How are mothers coping with the pandemic? Stories from our team...</a>
+                        </h3>
+                        <p class="card-excerpt">Examining how frontline access to hygienic facilities changes life health-wise and economically for families during crises...</p>
+                        <div class="card-footer">
+                            <div class="engagement">
+                                <span><i class="far fa-eye"></i> 59</span>
+                                <span><i class="far fa-comment"></i> 1</span>
+                            </div>
+                            <button class="like-btn liked" aria-label="Like post"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Editorial (Text-Only Design Accent) -->
+                <article class="blog-card text-featured">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="author"><i class="far fa-user"></i> Dianna Marini</span>
+                            <span class="date"><i class="far fa-calendar-alt"></i> Apr 15, 2020</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 2 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">In response to the pandemic— a message from Aerosan leadership</a>
+                        </h3>
+                        <p class="card-excerpt">A comprehensive look into our emergency health protocols, prioritized sanitation worker safety, and continuous community water availability strategies during unexpected lockdowns.</p>
+                        <div class="card-footer">
+                            <div class="engagement">
+                                <span><i class="far fa-eye"></i> 51</span>
+                                <span><i class="far fa-comment"></i> 0</span>
+                            </div>
+                            <button class="like-btn" aria-label="Like post"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Research & Innovation (New) -->
+                <article class="blog-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Engineering and filtration tech">
+                        <span class="tag">Innovation</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="author"><i class="far fa-user"></i> Engineering Team</span>
+                            <span class="date"><i class="far fa-calendar-alt"></i> Nov 12, 2021</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 4 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">Closing the Loop: Converting Waste into Smart Bio-Energy</a>
+                        </h3>
+                        <p class="card-excerpt">How Aerosan Hubs are utilizing advanced anaerobic digestion to produce biogas and organic fertilizers right from public city centers...</p>
+                        <div class="card-footer">
+                            <div class="engagement">
+                                <span><i class="far fa-eye"></i> 312</span>
+                                <span><i class="far fa-comment"></i> 4</span>
+                            </div>
+                            <button class="like-btn" aria-label="Like post"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: Public Health (New) -->
+                <article class="blog-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Medical clinic data verification">
+                        <span class="tag">Public Health</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="author"><i class="far fa-user"></i> Dianna Marini</span>
+                            <span class="date"><i class="far fa-calendar-alt"></i> Mar 18, 2022</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 3 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">Measuring Impact: Reductions in Water-Borne Pathogens</a>
+                        </h3>
+                        <p class="card-excerpt">Our quarterly field study reveals a significant drop in dense urban community health risks following the launch of our touchless wash tracking stations.</p>
+                        <div class="card-footer">
+                            <div class="engagement">
+                                <span><i class="far fa-eye"></i> 245</span>
+                                <span><i class="far fa-comment"></i> 2</span>
+                            </div>
+                            <button class="like-btn" aria-label="Like post"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: Design & Architecture (New) -->
+                <article class="blog-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Modern sustainable architecture structure">
+                        <span class="tag">Design</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="author"><i class="far fa-user"></i> Admin</span>
+                            <span class="date"><i class="far fa-calendar-alt"></i> Jan 05, 2023</span>
+                            <span class="read-time"><i class="far fa-clock"></i> 2 min read</span>
+                        </div>
+                        <h3 class="card-title">
+                            <a href="#">Designing Dignity: Architectural Integrity in Public Spaces</a>
+                        </h3>
+                        <p class="card-excerpt">A deep dive into how Aerosan creates bright, naturally ventilated, and safe facilities designed to empower marginalized genders and communities.</p>
+                        <div class="card-footer">
+                            <div class="engagement">
+                                <span><i class="far fa-eye"></i> 419</span>
+                                <span><i class="far fa-comment"></i> 8</span>
+                            </div>
+                            <button class="like-btn liked" aria-label="Like post"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    
+
+              
+
+       
+       
+
+        <!-- ===== FOOTER (dark, 4-column) ===== -->
+        <footer class="ve-footer">
+            <div class="container">
+                <div class="row">
+                    <!-- Col 1: Brand -->
+                    <div class="col-12 col-sm-6 col-lg-4 mb-50">
+                        <div class="ve-footer-brand">
+                            <a href="index.html" class="ve-footer-logo">
+                                <div class="logo"><img src="img/core-img/logo.avif" alt width="130"></div>
+                                       
+                                                           </a>
+                            <p>Empowering individuals and businesses with
+                                intelligent financial strategies since 2012.</p>
+                           <div class="ve-social">
+                                <a href="https://www.facebook.com/Aerosannepal"><i class="fa fa-facebook"></i> </a>
+                                <a href="https://x.com/aerosantoilets"><i class="fa fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/company/aerosan/"><i class="fa fa-linkedin"></i></a>
+                                
+                            </div>
+                           
+                        </div>
+                    </div>
+                    <!-- Col 2: Quick Links -->
+                    <div class="col-12 col-sm-6 col-lg-2 mb-50">
+                        <h5 class="ve-footer-title">Quick Links</h5>
+                        <ul class="ve-footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">Modal</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="services.html">Blog</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                     <div class="col-12 col-sm-6 col-lg-3 mb-50">
+                    
+                </div>
+                   
+                    <!-- Col 4: Contact -->
+                <div class="col-12 col-sm-6 col-lg-3 mb-50">
+                    <h5 class="ve-footer-title">Get In Touch</h5>
+                    <ul class="ve-footer-contact">
+                        <li><i class="fa fa-map-marker"></i> Halifax, Canada</li>
+                       
+                        <li><i class="fa fa-envelope"></i> info@aerosantoilets.ca</li>
+                       
+                    </ul>
+                </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="ve-footer-bottom">
+                <div class="container">
+                   <div class="ve-footer-bottom"><div class="container"><div class="ve-footer-bottom-inner">
+            <p>Copyright &copy; <script>document.write(new Date().getFullYear());</script> VaultEdge. All Rights Reserved <a href="https://shyamchand.netlify.app/" class="text-white" target="_blank">Shyam Chand</a> • Distributed by <a href="https://bginfotechs.com" class="text-white" target="_blank">Bg INfotechs</a></p>
+            <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul>
+                   </div>
+                </div>
+           </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="js/jquery/jquery-2.2.4.min.js"></script>
+        <script src="js/bootstrap/popper.min.js"></script>
+        <script src="js/bootstrap/bootstrap.min.js"></script>
+        <script src="js/plugins/plugins.js"></script>
+        <script src="js/active.js"></script>
+        <script src="js/vaultedge.js"></script>
+    </body>
+</html>

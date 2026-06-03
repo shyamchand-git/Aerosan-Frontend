@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description"
+            content="Aerosac -Public Restroom ">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <title>Aerosac -Public Restroom</title>
+
+        <link rel="icon" href="img/core-img/logo.avif">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="css/custom-override.css">
+
+        <!-- fonts cdn -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+        <!-- css -->
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                body {
+                    font-family: 'Inter', sans-serif;
+                    background-color: #fafcff;
+                    color: #1c2e3f;
+                    line-height: 1.5;
+                }
+
+                /* Theme Colors */
+                :root {
+                    --primary-blue: #3588CC;
+                    --primary-green: #448F60;
+                    --blue-light: #eef4fa;
+                    --green-light: #eef6ef;
+                    --dark-slate: #1f3e4b;
+                    --gray-mid: #5c6f87;
+                    --soft-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+                    --card-radius: 2rem;
+                }
+
+                .container {
+                    max-width: 1280px;
+                    margin: 0 auto;
+                    padding: 0 2rem;
+                }
+
+                /* Header / Hero */
+                    .hero-section{
+                        padding:120px 0 80px;
+                        background:#f8fbff;
+                        overflow:hidden;
+                    }
+
+                    .hero-wrapper{
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        gap:60px;
+                    }
+
+                    .hero-content{
+                        flex:1;
+                        max-width:600px;
+                    }
+
+                    .hero-badge{
+                        display:inline-block;
+                        padding:10px 18px;
+                        border-radius:50px;
+                        background:#eaf5ff;
+                        color:#0f5da6;
+                        font-size:14px;
+                        font-weight:600;
+                        margin-bottom:20px;
+                    }
+
+                    .hero-content h1{
+                        font-size:58px;
+                        line-height:1.1;
+                        font-weight:800;
+                        color:var(--ve-gold);
+                        margin-bottom:25px;
+                    }
+
+                    .hero-desc{
+                        font-size:18px;
+                        line-height:1.8;
+                        color:#5f6b7a;
+                        margin-bottom:35px;
+                    }
+
+                    .hero-btn{
+                        display:inline-block;
+                        padding:15px 32px;
+                        background:#0f5da6;
+                        color:#fff;
+                        border-radius:12px;
+                        text-decoration:none;
+                        font-weight:600;
+                        transition:.3s;
+                    }
+
+                    .hero-btn:hover{
+                        transform:translateY(-3px);
+                    }
+
+                    .hero-image{
+                        flex:1;
+                        text-align:center;
+                    }
+
+                    .hero-image img{
+                        width:100%;
+                        max-width:650px;
+                        height:auto;
+                        object-fit:contain;
+
+                        /* Floating effect */
+                        animation:float 4s ease-in-out infinite;
+                    }
+
+                    @keyframes float{
+                        0%{
+                            transform:translateY(0);
+                        }
+                        50%{
+                            transform:translateY(-12px);
+                        }
+                        100%{
+                            transform:translateY(0);
+                        }
+                    }
+
+                    /* Mobile */
+                    @media(max-width:991px){
+
+                        .hero-wrapper{
+                            flex-direction:column;
+                            text-align:center;
+                        }
+
+                        .hero-content h1{
+                            font-size:42px;
+                        }
+
+                        .hero-image{
+                            margin-top:40px;
+                        }
+                    }
+                /* Cards & Sections */
+                .section-spacer {
+                    margin: 4rem 0 2rem 0;
+                }
+
+                .section-title {
+                    font-size: 2rem;
+                    font-weight: 700;
+                    letter-spacing: -0.01em;
+                    display: inline-block;
+                    background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    color: transparent;
+                    margin-bottom: 0.75rem;
+                }
+
+                .section-sub {
+                    color: var(--gray-mid);
+                    margin-bottom: 2rem;
+                    font-size: 1rem;
+                    font-weight: 400;
+                }
+
+                /* Problem & Solution double card layout */
+                .dual-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 2rem;
+                    margin: 1.5rem 0 2rem;
+                }
+
+                .issue-card {
+                    background: #ffffff;
+                    border-radius: var(--card-radius);
+                    padding: 2rem 1.8rem;
+                    box-shadow: var(--soft-shadow);
+                    border: 1px solid rgba(0, 0, 0, 0.03);
+                    transition: transform 0.2s ease;
+                }
+
+                .issue-card.problem {
+                    border-bottom: 6px solid #e15a5a;
+                    border-bottom-color: #e15a5a;
+                }
+
+                .issue-card.solution {
+                    border-bottom: 6px solid var(--primary-green);
+                }
+
+                .card-icon {
+                    font-size: 2.5rem;
+                    margin-bottom: 1rem;
+                }
+
+                .issue-card h3 {
+                    font-size: 1.8rem;
+                    font-weight: 700;
+                    margin-bottom: 1rem;
+                }
+
+                .problem h3 {
+                    color: #c04545;
+                }
+
+                .solution h3 {
+                    color: var(--primary-green);
+                }
+
+                .stat-list {
+                    margin-top: 1rem;
+                    list-style: none;
+                }
+
+                .stat-list li {
+                    margin-bottom: 0.7rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.6rem;
+                    font-weight: 500;
+                }
+
+                /* KEY FEATURES – inspired by diagram (User-friendly, Revenue, Hygienic, Waste-to-value, Trained staff, IT-monitored) */
+                .features-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+                    gap: 2rem;
+                    margin: 2rem 0 2rem;
+                }
+
+                .feature-card {
+                    background: white;
+                    border-radius: 1.8rem;
+                    padding: 1.6rem;
+                    transition: all 0.25s;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 0 0 1px #eef2f8;
+                    border-bottom: 3px solid transparent;
+                }
+
+                .feature-card:hover {
+                    transform: translateY(-6px);
+                    border-bottom: 3px solid var(--primary-blue);
+                    box-shadow: 0 24px 40px -16px rgba(53,136,204,0.2);
+                }
+
+                .feature-icon {
+                    background: var(--blue-light);
+                    width: 54px;
+                    height: 54px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 28px;
+                    font-size: 1.8rem;
+                    margin-bottom: 1.2rem;
+                    color: var(--primary-blue);
+                }
+
+                .feature-card h4 {
+                    font-size: 1.4rem;
+                    font-weight: 700;
+                    margin-bottom: 0.6rem;
+                }
+
+                .feature-card p {
+                    color: #4a627a;
+                    line-height: 1.45;
+                }
+
+                /* Scaling our model – modern section like enterprise blueprint */
+                .scaling-section {
+                    background: linear-gradient(105deg, #f8fbfe 0%, #ffffff 100%);
+                    border-radius: 2.5rem;
+                    padding: 2rem 2rem 2.5rem 2rem;
+                    margin: 3rem 0 2rem;
+                    border: 1px solid rgba(68,143,96,0.2);
+                    box-shadow: var(--soft-shadow);
+                }
+
+                .scaling-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                    margin-bottom: 2rem;
+                }
+
+                .scaling-header h2 {
+                    font-size: 2rem;
+                    font-weight: 700;
+                    color: #1c4e2d;
+                }
+
+                .scaling-stats {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1.8rem;
+                    margin: 1.5rem 0 1rem;
+                }
+
+                .stat-block {
+                    background: white;
+                    padding: 1.2rem;
+                    border-radius: 1.5rem;
+                    text-align: center;
+                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+                    border: 1px solid #eaf0f5;
+                }
+
+                .stat-number {
+                    font-size: 2.1rem;
+                    font-weight: 800;
+                    color: var(--primary-blue);
+                }
+
+                .timeline-roadmap {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 1.2rem;
+                    margin-top: 2rem;
+                    justify-content: space-between;
+                }
+
+                .milestone {
+                    background: #ffffffd9;
+                    backdrop-filter: blur(4px);
+                    border-radius: 1.5rem;
+                    padding: 1rem 1.2rem;
+                    flex: 1;
+                    min-width: 150px;
+                    border-left: 4px solid var(--primary-green);
+                    font-weight: 500;
+                }
+
+                /* additional visual */
+                .green-quote {
+                    margin-top: 1.6rem;
+                    font-size: 0.95rem;
+                    background: var(--green-light);
+                    padding: 1rem 1.5rem;
+                    border-radius: 1.8rem;
+                    color: #2c5a42;
+                }
+
+                @media (max-width: 780px) {
+                    .container {
+                        padding: 0 1.2rem;
+                    }
+                    .dual-grid {
+                        grid-template-columns: 1fr;
+                        gap: 1.5rem;
+                    }
+                    h1 {
+                        font-size: 2.4rem;
+                    }
+                    .section-title {
+                        font-size: 1.7rem;
+                    }
+                }
+
+                .btn-outline {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                    background: transparent;
+                    border: 1.5px solid var(--primary-blue);
+                    padding: 0.6rem 1.3rem;
+                    border-radius: 60px;
+                    font-weight: 600;
+                    color: var(--primary-blue);
+                    text-decoration: none;
+                    transition: 0.2s;
+                }
+
+                .btn-outline:hover {
+                    background: var(--primary-blue);
+                    color: white;
+                }
+
+               
+            </style>
+
+
+        
+    </head>
+
+    <body>
+        <!-- Preloader -->
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div
+                class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+        </div>
+
+        <!-- ===== NAVBAR (single dark bar, logo left, nav center, CTA right) ===== -->
+        <header class="ve-header" id="ve-sticky">
+            <div class="container-fluid ve-nav-wrap">
+                <!-- Logo -->
+                <div class="ve-logo">
+                    <a href="index.html">
+                        <div class="logo"><img src="img/core-img/logo.avif" alt width="20%" ></div>
+                               
+                    </a>
+                </div>
+
+                <!-- Nav Links -->
+                <nav class="ve-nav">
+                    <ul>
+                      <li><a href="index.html" class="active">Home</a></li>
+                       <li><a href="model.html">Model</a></li>
+                            <ul class="ve-dropdown">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="services.html">Our
+                                        Services</a></li>
+                                <li><a href="elements.html">UI Elements</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                       
+                       
+                        <li><a href="team.html">Teams</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                         
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- CTA -->
+                <div class="ve-nav-cta">
+                    <a href="contact.html" class="ve-cta-btn">Get Started <i
+                            class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button class="ve-toggler" id="ve-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="ve-mobile-menu" id="ve-mobile-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="#">Solutions</a></li>
+                    <li><a href="post.html">Insights</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- model section -->
+
+<!-- Hero / Intro -->
+<section class="hero-section">
+    <div class="container hero-wrapper">
+
+        <!-- Left Content -->
+        <div class="hero-content">
+            <div class="hero-badge">
+                🚻 Aerosan HUB · proven sanitation model
+            </div>
+
+            <h1>
+                Redefining public sanitation
+                <br>
+                in urban Nepal
+            </h1>
+
+            <p class="hero-desc">
+                A user-centered, revenue-generating public toilet enterprise
+                that benefits the community, protects water bodies, and creates
+                dignified jobs — while being financially self-sustaining.
+            </p>
+
+            <a href="#" class="hero-btn">
+                Explore the Model
+            </a>
+        </div>
+
+        <!-- Right Image -->
+        <div class="hero-image">
+            <img src="img/model-img.png" alt="Aerosan HUB Model">
+        </div>
+
+    </div>
+</section>
+
+<div class="container">
+    
+    <!-- =================== PROBLEM + SOLUTION =================== -->
+    <div class="dual-grid">
+        <!-- THE PROBLEM card (as described in image) -->
+        <div class="issue-card problem">
+            <div class="card-icon">⚠️🏙️</div>
+            <h3>The Problem</h3>
+            <p><strong>Acute shortage of public toilets</strong> in Nepalese urban centers. Existing facilities are in dilapidated condition, rarely cleaned, and often unusable — especially unsafe for women. Moreover, toilet waste is discharged untreated into rivers and water bodies, causing severe environmental contamination.</p>
+            <ul class="stat-list">
+                <li>❌ <span>Less than 30% of public toilets functional in major cities</span></li>
+                <li>❌ <span>Women & disabled face lack of safe, hygienic options</span></li>
+                <li>❌ <span>Raw sewage directly pollutes Bagmati & other rivers</span></li>
+                <li>❌ <span>No sustainable maintenance funding → vicious cycle</span></li>
+            </ul>
+        </div>
+
+        <!-- OUR SOLUTION card -->
+        <div class="issue-card solution">
+            <div class="card-icon">💡🌿</div>
+            <h3>Our Solution</h3>
+            <p><strong>Aerosan HUB model</strong> — a public toilet system designed to meet women’s needs, safeguard the environment, and serve communities as an economically viable service business. Instead of relying on sporadic government funds, it generates revenue, recycles waste, and delivers dignified sanitation 24/7.</p>
+            <ul class="stat-list">
+                <li>✅ <span>Female-friendly & disabled-accessible design</span></li>
+                <li>✅ <span>On-site waste treatment → biogas + fertilizer</span></li>
+                <li>✅ <span>Revenue streams cover O&M & local jobs</span></li>
+                <li>✅ <span>IT-monitored cleanliness & predictive maintenance</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- =================== KEY FEATURES =================== -->
+    <div class="section-spacer">
+        <span class="section-title">⚡ Key features of the Aerosan HUB</span>
+        <div class="section-sub">Designed for dignity, sustainability, and economic return</div>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🧼✨</div>
+            <h4>Hygienic & Smart</h4>
+            <p>Automated cleaning cycles, touchless fixtures, real-time hygiene sensors. Attractive, odor-free environment with menstrual hygiene management.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👩‍🦽💙</div>
+            <h4>User-friendly</h4>
+            <p>Female-friendly with sanitary pad vending, baby changing stations, wheelchair access, and safe lighting. Prioritizing vulnerable groups.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰📈</div>
+            <h4>Revenue-Generating</h4>
+            <p>Pay-per-use + advertising + biogas sales + retail kiosk. The model creates local jobs and ensures financial independence.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">♻️🌱</div>
+            <h4>Waste-to-Value</h4>
+            <p>Biodigester converts human waste into clean biogas and nutrient-rich compost. Zero discharge into rivers, reduces carbon footprint.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👩‍🔧🧑‍🔧</div>
+            <h4>Trained Staff</h4>
+            <p>Local employment & capacity building – certified operators and hygiene attendants from the community ensure consistent upkeep.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📡🖥️</div>
+            <h4>IT-Monitored</h4>
+            <p>IoT sensors for occupancy, air quality, waste levels. Real-time dashboard accessible to managers & municipalities for transparency.</p>
+        </div>
+    </div>
+
+    <!-- additional diagrammatic note: visual summary inspired by image diagram -->
+    <div style="background: #EFF7FC; border-radius: 2rem; padding: 0.8rem 1.4rem; margin: 1rem 0 1.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; align-items: center;">
+        <span style="font-weight: 500;"><span style="color:var(--primary-blue);">●</span> Hygienic</span>
+        <span style="font-weight: 500;"><span style="color:var(--primary-green);">●</span> User-friendly</span>
+        <span style="font-weight: 500;"><span style="color:var(--primary-blue);">●</span> Waste-to-value</span>
+        <span style="font-weight: 500;"><span style="color:var(--primary-green);">●</span> Trained Staff</span>
+        <span style="font-weight: 500;"><span style="color:var(--primary-blue);">●</span> IT-monitored</span>
+        <span style="font-weight: 500;"><span style="color:var(--primary-green);">●</span> Revenue-Generating</span>
+    </div>
+
+    <!-- =================== SCALING OUR MODEL =================== -->
+    <div class="scaling-section">
+        <div class="scaling-header">
+            <span style="font-size: 2.3rem;">🚀📈</span>
+            <h2>Scaling our model</h2>
+            <span style="background:#eef2fa; padding: 4px 12px; border-radius: 100px; font-size: 0.8rem; font-weight: 600;">Blueprint for urban South Asia</span>
+        </div>
+        <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Aerosan HUB's modular, low-cost infrastructure is designed for rapid replication across dense neighborhoods, transport terminals, and tourist corridors. We combine decentralized waste treatment with digital management, creating a <strong>replicable social enterprise</strong> that attracts impact investment and municipal partnerships.</p>
+
+        <div class="scaling-stats">
+            <div class="stat-block">
+                <div class="stat-number">6+</div>
+                <div>Active HUBs in Nepal (Kathmandu, Pokhara, Lalitpur)</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-number">200k+</div>
+                <div>Monthly users served</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-number">80%</div>
+                <div>Operational cost covered by internal revenue</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-number">3x</div>
+                <div>Waste treatment capacity increase planned by 2026</div>
+            </div>
+        </div>
+
+        <div class="timeline-roadmap">
+            <div class="milestone"><strong>Phase 1 (Completed)</strong><br>Pilot HUBs · proven feasibility + community acceptance</div>
+            <div class="milestone"><strong>Phase 2 (Ongoing)</strong><br>Scale to 25 hubs across Province 3 & Bagmati</div>
+            <div class="milestone"><strong>Phase 3 (2026+)</strong><br>Cross-border replication (India, Bangladesh) + carbon credits integration</div>
+        </div>
+
+        <div class="green-quote">
+            🌍 <strong>Strategic scaling lever:</strong> Aerosan's franchise-like model empowers local entrepreneurs to operate HUBs under a central brand, with access to tech platform, training, and waste-to-energy support. Each new HUB generates 8–12 dignified green jobs and prevents 50+ tons of untreated waste from entering water bodies annually.
+        </div>
+        <div style="margin-top: 1.8rem; display: flex; justify-content: flex-end;">
+            <a href="#" class="btn-outline">Learn about partnership →</a>
+        </div>
+    </div>
+
+    <!-- extra block: in line with image context "Aerosan Hub model working system" -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.8rem; background: white; border-radius: 2rem; padding: 1.8rem; margin: 2rem 0; border: 1px solid rgba(68,143,96,0.2);">
+        <div style="flex:1;">
+            <div style="font-size: 2rem;">🏆</div>
+            <h3 style="margin-top: 0.5rem; font-size: 1.4rem;">Circular economy in action</h3>
+            <p>From waste to biogas: every flush generates energy. The HUB uses the biogas for water heating and sells surplus to local businesses, creating a revenue stream while mitigating climate impact.</p>
+        </div>
+        <div style="flex:1;">
+            <div style="font-size: 2rem;">🧾🔍</div>
+            <h3 style="margin-top: 0.5rem; font-size: 1.4rem;">IT-monitored impact</h3>
+            <p>Real-time dashboards track usage, gender ratio, cleanliness scores, and waste conversion efficiency. Data transparency drives operational excellence and donor confidence.</p>
+        </div>
+        <div style="flex:1;">
+            <div style="font-size: 2rem;">👥🤝</div>
+            <h3 style="margin-top: 0.5rem; font-size: 1.4rem;">Social equity design</h3>
+            <p>50% female staff, free access for emergencies, dignity kits, and community awareness. The model directly addresses SDG 5 & 6 simultaneously.</p>
+        </div>
+    </div>
+
+    <!-- Additional testament to research / net info about Aerosan -->
+    <div style="background: #FEFAF0; border-radius: 1.8rem; padding: 1.4rem 2rem; margin: 1.5rem 0 1rem; border-left: 6px solid #3588CC;">
+        <p style="font-size: 0.95rem;"><strong>📚 Recognized by global sanitation forums:</strong> Aerosan HUB model has been cited as a “best practice” by UN-Habitat and WaterAid for its hybrid social enterprise structure. Independent research (2024) shows 97% of women feel safer using Aerosan HUBs compared to conventional public toilets.</p>
+    </div>
+
+</div>
+      
+
+              
+
+       
+       
+
+        <!-- ===== FOOTER (dark, 4-column) ===== -->
+        <footer class="ve-footer">
+            <div class="container">
+                <div class="row">
+                    <!-- Col 1: Brand -->
+                    <div class="col-12 col-sm-6 col-lg-4 mb-50">
+                        <div class="ve-footer-brand">
+                            <a href="index.html" class="ve-footer-logo">
+                                <div class="logo"><img src="img/core-img/logo.avif" alt width="130"></div>
+                                       
+                                                           </a>
+                            <p>Empowering individuals and businesses with
+                                intelligent financial strategies since 2012.</p>
+                           <div class="ve-social">
+                                <a href="https://www.facebook.com/Aerosannepal"><i class="fa fa-facebook"></i> </a>
+                                <a href="https://x.com/aerosantoilets"><i class="fa fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/company/aerosan/"><i class="fa fa-linkedin"></i></a>
+                                
+                            </div>
+                           
+                        </div>
+                    </div>
+                    <!-- Col 2: Quick Links -->
+                    <div class="col-12 col-sm-6 col-lg-2 mb-50">
+                        <h5 class="ve-footer-title">Quick Links</h5>
+                        <ul class="ve-footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">Modal</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="services.html">Blog</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                     <div class="col-12 col-sm-6 col-lg-3 mb-50">
+                    
+                </div>
+                   
+                    <!-- Col 4: Contact -->
+                <div class="col-12 col-sm-6 col-lg-3 mb-50">
+                    <h5 class="ve-footer-title">Get In Touch</h5>
+                    <ul class="ve-footer-contact">
+                        <li><i class="fa fa-map-marker"></i> Halifax, Canada</li>
+                       
+                        <li><i class="fa fa-envelope"></i> info@aerosantoilets.ca</li>
+                       
+                    </ul>
+                </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="ve-footer-bottom">
+                <div class="container">
+                   <div class="ve-footer-bottom"><div class="container"><div class="ve-footer-bottom-inner">
+            <p>Copyright &copy; <script>document.write(new Date().getFullYear());</script> VaultEdge. All Rights Reserved <a href="https://shyamchand.netlify.app/" class="text-white" target="_blank">Shyam Chand</a> • Distributed by <a href="https://bginfotechs.com" class="text-white" target="_blank">Bg INfotechs</a></p>
+            <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul>
+                   </div>
+                </div>
+           </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="js/jquery/jquery-2.2.4.min.js"></script>
+        <script src="js/bootstrap/popper.min.js"></script>
+        <script src="js/bootstrap/bootstrap.min.js"></script>
+        <script src="js/plugins/plugins.js"></script>
+        <script src="js/active.js"></script>
+        <script src="js/vaultedge.js"></script>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- -------------------------------seperate element------------------------------------- -->
+
+    
+
+
+
+    
+
+
+
+

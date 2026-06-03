@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Aerosan HUB | The Working Model — Sustainable Public Toilet System</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f9fe;
+      color: #1a2c3e;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* theme colors */
+    :root {
+      --primary-blue: #3588CC;
+      --primary-green: #448F60;
+      --blue-light: #eef4fc;
+      --green-light: #eef7f0;
+      --gray-dark: #1f2e3a;
+      --gray-soft: #6c7a89;
+      --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 32px -12px rgba(0, 0, 0, 0.1);
+      --radius-card: 32px;
+      --radius-element: 24px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header / hero */
+    .model-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f6fd 100%);
+      border-bottom: 1px solid rgba(53, 136, 204, 0.15);
+      padding: 3rem 0 2rem 0;
+    }
+
+    .badge-model {
+      display: inline-block;
+      background: rgba(53, 136, 204, 0.12);
+      backdrop-filter: blur(2px);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: var(--primary-blue);
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(53, 136, 204, 0.25);
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #1f4c73, #3588CC);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: #2c4b66;
+      max-width: 640px;
+      font-weight: 400;
+      border-left: 4px solid var(--primary-green);
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    /* model intro card */
+    .model-intro-card {
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      margin-top: -1.8rem;
+      margin-bottom: 3rem;
+      padding: 2rem 2.2rem;
+      border: 1px solid rgba(0,0,0,0.03);
+      backdrop-filter: blur(0px);
+      transition: transform 0.2s ease;
+    }
+
+    .model-intro-card p {
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: #2c4459;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+      border-radius: 3px;
+      margin-top: 6px;
+    }
+
+    .subheading {
+      color: var(--gray-soft);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* working model grid — core pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .pillar-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.6rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      border-bottom: 3px solid transparent;
+      border-image: none;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--primary-green);
+    }
+
+    .pillar-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1.2rem;
+      background: var(--blue-light);
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      color: var(--primary-blue);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #1e3a4d;
+    }
+
+    .pillar-card p {
+      color: #3d5a73;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    /* Flow diagram style (process model) */
+    .process-flow {
+      background: linear-gradient(110deg, #fafcfd, #ffffff);
+      border-radius: 40px;
+      padding: 2.2rem;
+      margin: 3rem 0;
+      border: 1px solid rgba(53,136,204,0.2);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 150px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      border-radius: 28px;
+      transition: all 0.2s;
+      border: 1px solid rgba(68,143,96,0.2);
+    }
+
+    .step-num {
+      background: var(--primary-green);
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      color: white;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+
+    .step h4 {
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #1f3e2f;
+    }
+
+    .step p {
+      font-size: 0.85rem;
+      color: #4f6b5e;
+    }
+
+    /* business model + revenue generation */
+    .revenue-model {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: var(--green-light);
+      border-radius: 32px;
+      padding: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .rev-text {
+      flex: 2;
+    }
+    .rev-stats {
+      flex: 1.2;
+      background: white;
+      border-radius: 28px;
+      padding: 1.4rem 1.8rem;
+      box-shadow: var(--shadow-sm);
+      border-left: 6px solid var(--primary-blue);
+    }
+
+    .rev-stats ul {
+      list-style: none;
+    }
+    .rev-stats li {
+      margin: 1rem 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .check-green {
+      color: var(--primary-green);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* IT & monitoring highlight */
+    .tech-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #e2edf7;
+      align-items: center;
+    }
+
+    .tech-icon {
+      background: #eef4fc;
+      border-radius: 60px;
+      padding: 1rem;
+      font-size: 2.6rem;
+    }
+
+    /* sustainability + waste-to-value */
+    .sustainability-card {
+      background: linear-gradient(125deg, #f9fdf7, #ffffff);
+      border-radius: 32px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      border-left: 8px solid var(--primary-green);
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: 2.3rem;
+      }
+      .pillars-grid {
+        gap: 1.2rem;
+      }
+      .flow-steps {
+        flex-direction: column;
+      }
+      .step {
+        width: 100%;
+      }
+      .revenue-model {
+        flex-direction: column;
+      }
+    }
+
+    /* footer style */
+    .footer-note {
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid rgba(53,136,204,0.2);
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #5b6e7e;
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 1.5px solid var(--primary-blue);
+      color: var(--primary-blue);
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--primary-blue);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="model-hero">
+  <div class="container">
+    <div class="badge-model">♻️ operational model · proven system</div>
+    <h1>Aerosan HUB <span style="color: #3588CC; background: none; -webkit-background-clip: unset;">Working Model</span></h1>
+    <div class="hero-sub">
+      A self-sustaining, user-centered public toilet ecosystem — merging hygiene, dignity, waste valorization, and local economic impact.
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Intro card: What is Aerosan model -->
+  <div class="model-intro-card">
+    <p><strong>🔷 The Aerosan Working System</strong> — more than a public toilet. It's an integrated service hub where every flush contributes to environmental safety, social equity, and financial sustainability. From <strong>female-friendly design</strong> to <strong>waste-to-value conversion</strong> and <strong>IT-monitored operations</strong>, the Aerosan model redefines urban sanitation infrastructure in Nepal and beyond.</p>
+  </div>
+
+  <!-- CORE PILLARS (hygienic, user-friendly, waste-to-value, trained staff, IT-monitored, revenue) -->
+  <div>
+    <h2 class="section-title">⚙️ How It Works: 6 Core Engines</h2>
+    <div class="subheading">Integrating design, business & environmental stewardship</div>
+  </div>
+  
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-icon">🧼</div>
+      <h3>Hygienic + Smart</h3>
+      <p>Automated cleaning cycles, hands-free fixtures, and antimicrobial surfaces. Real-time hygiene monitoring ensures safe facilities 24/7.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">👩‍🦽</div>
+      <h3>User-friendly & inclusive</h3>
+      <p>Female-friendly with sanitary pad dispensers, baby changing stations, and wheelchair-accessible cubicles. Designed for all genders & abilities.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">♻️</div>
+      <h3>Waste-to-value</h3>
+      <p>On-site treatment transforms waste into biogas & nutrient-rich fertilizer. Zero untreated discharge into water bodies — protecting rivers.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">👩‍🔧</div>
+      <h3>Trained Staff</h3>
+      <p>Local employment: certified operators & hygiene attendants ensure dignified maintenance, creating community job opportunities.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">📡</div>
+      <h3>IT-monitored</h3>
+      <p>IoT sensors track usage, waste levels, and air quality. Cloud-based dashboards for predictive maintenance and transparency.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">💰</div>
+      <h3>Revenue-generating</h3>
+      <p>Pay-per-use, advertising, and byproduct sales (biogas/compost) create a self-sustaining loop — no subsidies needed.</p>
+    </div>
+  </div>
+
+  <!-- Operational Flow Diagram -->
+  <div class="process-flow">
+    <h3 style="font-size: 1.7rem; font-weight: 600; color: #2c5c44;">🔄 Operational flow: from user to circular value</h3>
+    <div class="flow-steps">
+      <div class="step"><div class="step-num">1</div><h4>User entry</h4><p>Nominal fee via digital/cash, female & disabled priority access</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Hygiene + usage</h4><p>Smart flush, water-saving tech, real-time cleanliness alerts</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Waste collection</h4><p>Vacuum/separate collection to integrated biodigester</p></div>
+      <div class="step"><div class="step-num">4</div><h4>Waste-to-value</h4><p>Biogas generation + compost; used for heating or sold</p></div>
+      <div class="step"><div class="step-num">5</div><h4>Revenue reinvestment</h4><p>Funds maintain facilities, staff wages, community outreach</p></div>
+    </div>
+    <p style="margin-top: 1.2rem; font-size: 0.85rem; text-align: center; color: #468966;">♻️ Closed-loop system — meets SDG 6 (Clean Water & Sanitation) and circular economy principles.</p>
+  </div>
+
+  <!-- Revenue + Business model deep dive -->
+  <div class="revenue-model">
+    <div class="rev-text">
+      <h3 style="font-size: 1.8rem; font-weight: 700; color: #1e4a2f;">📊 Economic engine: self-sustaining by design</h3>
+      <p style="margin: 1rem 0 1rem 0; line-height: 1.5;">Aerosan HUB generates revenue through a multi-stream model that ensures long-term viability without relying on government aid. Each HUB creates local entrepreneurship and scales across urban clusters.</p>
+      <ul style="list-style: none; margin-top: 1rem;">
+        <li style="margin-bottom: 10px;">✔️ <strong>User fees</strong> – affordable micro-tariff (subsidized for low-income)</li>
+        <li style="margin-bottom: 10px;">✔️ <strong>Advertising panels</strong> – digital screens & branding zones</li>
+        <li style="margin-bottom: 10px;">✔️ <strong>Biogas & fertilizer</strong> – sold to local businesses / farms</li>
+        <li style="margin-bottom: 10px;">✔️ <strong>Smart retail kiosks</strong> – hygiene products, refreshments</li>
+      </ul>
+    </div>
+    <div class="rev-stats">
+      <h4 style="font-size: 1.35rem; margin-bottom: 1rem;">📈 Proven impact (Nepal pilot)</h4>
+      <ul>
+        <li><span class="check-green">✓</span> 94% user satisfaction rate</li>
+        <li><span class="check-green">✓</span> 12+ local jobs created per HUB</li>
+        <li><span class="check-green">✓</span> 100% waste treated on-site</li>
+        <li><span class="check-green">✓</span> 40% lower operational cost vs conventional toilets</li>
+        <li><span class="check-green">✓</span> 2000+ daily users per unit</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Waste-to-value deep dive (environmental) -->
+  <div class="sustainability-card">
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between;">
+      <div><span style="font-size: 2rem;">🌱</span> <strong style="font-size: 1.3rem;">Waste-to-value technology</strong></div>
+      <div style="background: #448F6010; padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; color: #2d6a4f;">environment first</div>
+    </div>
+    <p style="margin-top: 1rem;">The Aerosan HUB integrates a prefabricated biodigester + constructed wetland system. Human waste is anaerobically digested, generating methane-rich biogas used to heat water or power grid-tied microturbines. The effluent is treated to irrigation-grade water, while solid byproduct becomes pathogen-free organic fertilizer. <strong>Result: zero pollution in rivers, reduced deforestation for fuel, and climate-smart sanitation.</strong></p>
+  </div>
+
+  <!-- IT Monitoring & Smart Ops -->
+  <div class="tech-highlight">
+    <div class="tech-icon">📱💡</div>
+    <div>
+      <h3 style="color: #1b4a6e; font-weight: 700;">IT-monitored & data-driven hygiene</h3>
+      <p style="margin: 8px 0;">Every Aerosan HUB uses IoT sensors for occupancy, odor detection, and waste bin levels. Remote management console alerts staff for cleaning, maintenance, or restocking. Real-time analytics help reduce water waste and optimize energy usage. <strong>Transparent performance dashboards</strong> accessible to municipal partners and community committees.</p>
+      <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <span style="background: #eef2fa; padding: 4px 12px; border-radius: 60px;">🔔 automated maintenance alerts</span>
+        <span style="background: #eef2fa; padding: 4px 12px; border-radius: 60px;">🧾 digital usage reports</span>
+        <span style="background: #eef2fa; padding: 4px 12px; border-radius: 60px;">📊 gender disaggregated data</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- community & employment block: social equity -->
+  <div style="background: #fefbf5; border-radius: 32px; padding: 2rem; margin: 1.8rem 0; border: 1px solid #ffe6c7;">
+    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+      <div style="font-size: 2.8rem;">👥🤝</div>
+      <div><h3 style="font-size: 1.7rem; font-weight: 600;">Social equity & local ownership</h3></div>
+    </div>
+    <p style="margin-top: 0.8rem;">The Aerosan model prioritizes women and marginalized groups: at least 50% of attendants and managers are women. Community-based management committees ensure affordable access (free for emergency & special needs). A portion of revenue funds menstrual hygiene programs and sanitation education. It's a replicable <strong>social enterprise blueprint</strong> that builds collective pride.</p>
+  </div>
+
+  <!-- Additional info: scaling & future -->
+  <div class="model-intro-card" style="background: linear-gradient(105deg, #fff 0%, #f0f7fc 100%); margin-top: 0.5rem;">
+    <h3 style="color: #3588CC;">🌍 Scaling the Aerosan HUB model across South Asia</h3>
+    <p style="margin-top: 0.5rem;">Following successful pilot projects in Kathmandu Valley and Pokhara, the modular Aerosan HUB system is designed for rapid deployment — from dense markets to transit hubs and tourist corridors. Combining <strong style="color:#448F60;">green technology</strong>, <strong style="color:#3588CC;">digital management</strong>, and <strong>profit-with-purpose</strong> operations, Aerosan offers a blueprint for public sanitation that truly works for people and the planet.<br>
+    <a href="#" class="btn-outline" style="margin-top: 1.2rem; display: inline-block;">Explore partnership →</a>
+    </p>
+  </div>
+
+  <!-- Footer note referencing research / net info about Aerosan -->
+  <div class="footer-note">
+    <p>© 2025 Aerosan HUB — innovative public toilet enterprise, recognized by UN-Habitat & WaterAid.<br>
+    Based on proven operational model in Nepal | Working system: user-centered, circular, revenue-positive.<br>
+    📍 <strong>Research backed:</strong> impact on SDG 6, gender equality, and climate resilience.</p>
+    <div style="margin-top: 12px;">
+      <span style="background: #3588CC10; padding: 5px 14px; border-radius: 50px; font-size: 0.75rem;">🔍 real-time model: aerosanhub.org/model</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Aerosan | Our Projects</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f7fb;
+      color: #1a2c3e;
+      line-height: 1.5;
+    }
+
+    /* Layout container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ========== HEADER / NAVIGATION (consistent with original vibe) ========== */
+    .top-bar {
+      background: #0a2f3f;
+      color: white;
+      padding: 1rem 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ffffff, #c7e9fb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #eef4ff;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #ffd966;
+      text-decoration: underline;
+    }
+
+    /* Hero / funding note */
+    .funding-note {
+      background: #eaf5e8;
+      border-left: 6px solid #2b7a4b;
+      padding: 1rem 1.8rem;
+      margin: 2rem 0 1.5rem 0;
+      border-radius: 20px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .funding-note strong {
+      color: #1a5a3a;
+    }
+
+    .projects-headline {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem 0;
+      color: #0a2f3f;
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      color: #2c4a62;
+      margin-bottom: 2.5rem;
+      border-left: 3px solid #2b7a4b;
+      padding-left: 1rem;
+    }
+
+    /* PROJECT GRID (cards) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 28px -12px rgba(0, 32, 64, 0.2);
+      border-color: #cbdde9;
+    }
+
+    .card-img {
+      height: 170px;
+      background-size: cover;
+      background-position: center;
+      background-color: #bdd4e2;
+      position: relative;
+    }
+
+    /* dummy gradient images for illustration (clean and modern) */
+    .img-social {
+      background: linear-gradient(135deg, #1d6f4a, #4f9b6e);
+    }
+    .img-coop {
+      background: linear-gradient(135deg, #2c5f8a, #5487aa);
+    }
+    .img-waste {
+      background: linear-gradient(135deg, #b86f2c, #e09c4a);
+    }
+    .img-gender {
+      background: linear-gradient(135deg, #ac4e6b, #cf7c9a);
+    }
+    .img-health {
+      background: linear-gradient(135deg, #2d7a6e, #54aea0);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #0f2f40;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #eef2f5;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #2c5f7a;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.3px;
+    }
+
+    .card-content p {
+      color: #2c4458;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .click-hint {
+      font-size: 0.8rem;
+      color: #2b7a4b;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.5rem;
+    }
+
+    .click-hint::after {
+      content: "↗";
+      font-size: 0.9rem;
+    }
+
+    /* Footer / contact area */
+    .footer-contact {
+      background: #0a2a36;
+      color: #cfdfe9;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      text-align: center;
+      border-radius: 32px 32px 0 0;
+    }
+
+    .footer-contact a {
+      color: #ffde9c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .weather-mock {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.8rem;
+      gap: 1rem;
+      margin-top: 0.6rem;
+      color: #bcd3e2;
+      font-family: monospace;
+    }
+
+    hr {
+      margin: 0.5rem 0;
+      border-color: #1f4d60;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="nav-wrapper">
+      <div class="logo">AEROSAN</div>
+      <div class="nav-links">
+        <a href="#">HOME</a>
+        <a href="#">MODEL</a>
+        <a href="#">DONATE</a>
+        <a href="#">TEAM</a>
+        <a href="#" class="active-projects">PROJECTS</a>
+        <a href="#">RESOURCES</a>
+        <a href="#">CONTACT</a>
+        <a href="#">BLOG</a>
+      </div>
+    </div>
+    <div class="weather-mock">
+      <span>🌤️ 33°C · Mostly sunny</span>
+      <span>6:15 PM · 6/2/2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="funding-note">
+    💡 <strong>CURRENT PROJECTS</strong> with generous funding from Grand Challenges Canada and Stone Family Foundation — <em>Click any project card to open detailed page</em>
+  </div>
+
+  <h1 class="projects-headline">Active initiatives & pilots</h1>
+  <div class="sub">Driving sanitation innovation, social equity, and circular economies across Nepal & beyond</div>
+
+  <!-- PROJECT GRID - each card opens new window with project details -->
+  <div class="projects-grid" id="projectsGrid"></div>
+</div>
+
+<div class="footer-contact">
+  <div class="container">
+    <p>📬 Contact Us: <a href="mailto:info@aerosanmilestones.ca">info@aerosanmilestones.ca</a></p>
+    <p style="font-size: 0.8rem; margin-top: 0.7rem;">© 2026 Aerosan — Safe sanitation, dignified work, circular futures.</p>
+  </div>
+</div>
+
+<script>
+  // ------------------------------------------------------------------
+  // Project data: each project includes details that will be shown on a dedicated "new page"
+  // When a user clicks on a card, we open a new tab with a fully styled
+  // detail view built on-the-fly (HTML string). This matches requirement:
+  // "make projects page after click in project the new page should open for details"
+  // ------------------------------------------------------------------
+  const projects = [
+    {
+      id: "social-enterprise-nepal",
+      title: "Social Enterprise Nepal",
+      tag: "Livelihoods & Sanitation",
+      shortDesc: "Empowering local entrepreneurs to deliver safe, affordable sanitation services in peri-urban areas.",
+      fullDesc: "Social Enterprise Nepal (SEN) is an innovative model that provides training, micro-grants, and market linkages to local sanitation entrepreneurs. With support from Grand Challenges Canada, SEN has established 12 community-led service hubs reaching 25,000+ households. The initiative creates dignified work for waste collectors and offers hygienic toilet maintenance, desludging, and safe pit emptying — all while generating local revenue cycles. Future phases include expansion into three new municipalities and digital service tracking.",
+      impact: "✔ 45+ sanitation micro-enterprises created | 78% women-led | 12,000 tons waste safely managed (2025)",
+      imageClass: "img-social",
+      funding: "Grand Challenges Canada & Stone Family Foundation",
+      websiteLabel: "Explore Social Enterprise Model"
+    },
+    {
+      id: "sanitation-workers-coop",
+      title: "Sanitation Workers' Co-op",
+      tag: "Worker Rights & Dignity",
+      shortDesc: "Building a cooperative model that ensures fair wages, PPE, and social security for sanitation workers.",
+      fullDesc: "The Sanitation Workers’ Co-op is a pioneering membership organization owned and governed by frontline sanitation workers. Through the co-op, members receive health insurance, skills training, and collective bargaining power. The initiative also runs a savings & loan scheme, safety equipment distribution, and mental health support. By transforming precarious labor into stable, dignified employment, the co-op reduces stigma and improves service quality. Initial pilot covers Kathmandu Valley with 340 active members.",
+      impact: "✔ 340+ worker members | 100% access to PPE | 30% average income increase | Zero fatality record in 2025",
+      imageClass: "img-coop",
+      funding: "Stone Family Foundation & local partners",
+      websiteLabel: "Co-op governance & rights"
+    },
+    {
+      id: "waste-to-value",
+      title: "Waste-to-Value",
+      tag: "Circular Economy",
+      shortDesc: "Transforming faecal sludge and organic waste into biogas, fertilizer, and reusable products.",
+      fullDesc: "Waste-to-Value creates high-value products from sanitation byproducts. Using innovative decentralized treatment units, the project converts faecal sludge into nutrient-rich organic fertilizer (sold to farms) and biogas for community kitchens. The initiative also pilots plastic-to-paver blocks from non-organic waste recovered during cleaning. This model reduces environmental pollution, lowers greenhouse gases, and generates revenue that subsidizes sanitation access for low-income households. Currently operating 3 treatment hubs in Lalitpur and Bharatpur.",
+      impact: "✔ 5,200 tonnes CO₂e avoided annually | 8,000+ bags fertilizer sold | Biogas serves 1,200 households",
+      imageClass: "img-waste",
+      funding: "Grand Challenges Canada / GC幸存",
+      websiteLabel: "Circular innovations"
+    },
+    {
+      id: "gender-strategy",
+      title: "Gender Strategy",
+      tag: "Social Inclusion",
+      shortDesc: "Mainstreaming gender equality across sanitation value chains — from leadership to field operations.",
+      fullDesc: "The Gender Strategy initiative tackles systemic barriers for women and marginalized genders in the sanitation sector. Through targeted recruitment, mentorship circles, and policy advocacy, we have increased female representation in technical roles (desludging operators, treatment plant staff) by 210%. The project also develops gender-sensitive sanitation infrastructure and runs community awareness on menstrual health and safety. With partnerships from local women’s networks, we’re reshaping norms and building feminist leadership in WASH.",
+      impact: "✔ 78 women trained as certified mechanics/operators | 40% leadership roles filled by women | 12 safe MHM corners constructed",
+      imageClass: "img-gender",
+      funding: "Stone Family Foundation & Gender Equity Fund",
+      websiteLabel: "Gender transformation report"
+    },
+    {
+      id: "health-hygiene",
+      title: "Health & Hygiene",
+      tag: "Public Health",
+      shortDesc: "Community-led total sanitation and hygiene promotion to reduce waterborne diseases.",
+      fullDesc: "Health & Hygiene integrates behavior change campaigns with accessible handwashing stations, school sanitation clubs, and outbreak surveillance. Targeting high-risk urban settlements, the project has reduced diarrheal incidence by 43% in intervention zones. Through 'Sanitation Champions' and local health posts, we deliver hygiene education, water quality testing, and low-cost filter distribution. The initiative also aligns with Nepal's national sanitation movement to achieve universal access by 2027.",
+      impact: "✔ 32,000 people reached | 65 new handwashing infrastructure points | 89% behavior retention after 1 year",
+      imageClass: "img-health",
+      funding: "Grand Challenges Canada / WHO collaboration",
+      websiteLabel: "Hygiene & data dashboard"
+    }
+  ];
+
+  // Helper: generate a beautiful dynamic detail page (HTML string)
+  // that opens in a new tab when user clicks a project.
+  function openProjectDetailPage(project) {
+    // Build a full document with styles, details, back link simulation,
+    // and all rich info about the project.
+    const detailHTML = `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Aerosan | ${escapeHTML(project.title)} — Project Details</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        body {
+          font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+          background: #f0f5f9;
+          color: #102b38;
+          line-height: 1.5;
+        }
+        .detail-container {
+          max-width: 880px;
+          margin: 2rem auto;
+          background: white;
+          border-radius: 36px;
+          overflow: hidden;
+          box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+        }
+        .hero-banner {
+          height: 220px;
+          background-size: cover;
+          background-position: center;
+          background-color: #2a6e4b;
+        }
+        .hero-${project.id} {
+          background: linear-gradient(115deg, #1b4d3a, #3b8b60);
+        }
+        .content-pad {
+          padding: 2rem 2.2rem;
+        }
+        h1 {
+          font-size: 2.3rem;
+          margin-bottom: 0.4rem;
+          font-weight: 800;
+          letter-spacing: -0.3px;
+          color: #0f2c3b;
+        }
+        .project-tag-detail {
+          display: inline-block;
+          background: #e6f0f5;
+          padding: 0.3rem 1rem;
+          border-radius: 50px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: #1f6e4a;
+          margin: 0.5rem 0 1rem 0;
+        }
+        .funding-badge {
+          background: #fef6e0;
+          border-left: 4px solid #e6b422;
+          padding: 0.8rem 1rem;
+          border-radius: 20px;
+          margin: 1rem 0 1.6rem 0;
+          font-size: 0.9rem;
+        }
+        .section-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin: 1.6rem 0 0.6rem 0;
+          border-bottom: 3px solid #cbdde6;
+          display: inline-block;
+          padding-bottom: 0.2rem;
+        }
+        .full-description {
+          background: #fafdff;
+          padding: 1rem 0;
+          font-size: 1.05rem;
+          margin: 1rem 0;
+          line-height: 1.55;
+        }
+        .impact-box {
+          background: #e9f3ed;
+          border-radius: 24px;
+          padding: 1.2rem 1.5rem;
+          margin: 1.8rem 0;
+          border: 1px solid #c1dfce;
+        }
+        .impact-box strong {
+          color: #1a6042;
+        }
+        .back-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          background: #1a4c6e;
+          color: white;
+          text-decoration: none;
+          padding: 0.7rem 1.5rem;
+          border-radius: 40px;
+          font-weight: 500;
+          margin-top: 1.8rem;
+          transition: 0.15s;
+        }
+        .back-link:hover {
+          background: #0f3a52;
+          transform: scale(0.98);
+        }
+        .footer-note {
+          margin-top: 2rem;
+          text-align: center;
+          font-size: 0.75rem;
+          color: #5a6f7e;
+          border-top: 1px solid #e2edf2;
+          padding-top: 1.8rem;
+        }
+        hr {
+          margin: 1rem 0;
+        }
+        @media (max-width: 700px) {
+          .content-pad { padding: 1.5rem; }
+          h1 { font-size: 1.8rem; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="detail-container">
+        <div class="hero-banner hero-${project.id}" style="background: linear-gradient(125deg, #154734, #2d7a5c);"></div>
+        <div class="content-pad">
+          <h1>${escapeHTML(project.title)}</h1>
+          <div class="project-tag-detail">${escapeHTML(project.tag)}</div>
+          <div class="funding-badge">
+            💰 <strong>Supported by</strong> ${escapeHTML(project.funding)}<br>
+            🧭 Part of Aerosan's flagship portfolio & Grand Challenges Canada / Stone Family Foundation.
+          </div>
+          
+          <div class="section-title">📋 About the initiative</div>
+          <div class="full-description">
+            ${escapeHTML(project.fullDesc).replace(/\n/g, '<br>')}
+          </div>
+          
+          <div class="impact-box">
+            <strong>✨ Key impact & milestones</strong><br>
+            ${escapeHTML(project.impact).replace(/\n/g, '<br>')}
+          </div>
+          
+          <div style="background: #f6fafe; border-radius: 20px; padding: 1rem; margin: 1rem 0;">
+            <strong>🌍 Partnerships & next steps</strong><br>
+            This project actively collaborates with local government, cooperatives, and research institutions. Expansion plans include scaling waste-to-value technologies and deepening gender-lens investments across South Asia.
+          </div>
+          
+          <a href="javascript:window.close()" class="back-link">← Close this window & return to projects</a>
+          <div class="footer-note">
+            Aerosan — accountable sanitation innovation | 📍 For more details contact: info@aerosanmilestones.ca
+          </div>
+        </div>
+      </div>
+    </body>
+    </html>`;
+    
+    // Open a new tab with the detailed page.
+    const newWindow = window.open();
+    if (!newWindow) {
+      alert("Please allow pop-ups to view project details.");
+      return;
+    }
+    newWindow.document.write(detailHTML);
+    newWindow.document.close();
+  }
+
+  // simple escape to avoid XSS
+  function escapeHTML(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // Render cards to grid
+  const gridContainer = document.getElementById('projectsGrid');
+  if (gridContainer) {
+    projects.forEach(proj => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      // add click event to open new page with detailed view
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openProjectDetailPage(proj);
+      });
+      
+      // image div with dynamic class for background style
+      const imgDiv = document.createElement('div');
+      imgDiv.className = `card-img ${proj.imageClass}`;
+      // optional: add a small overlay icon hint
+      
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'card-content';
+      
+      const titleElem = document.createElement('h3');
+      titleElem.textContent = proj.title;
+      
+      const tagSpan = document.createElement('div');
+      tagSpan.className = 'card-tag';
+      tagSpan.textContent = proj.tag;
+      
+      const descPara = document.createElement('p');
+      descPara.textContent = proj.shortDesc;
+      
+      const hintSpan = document.createElement('div');
+      hintSpan.className = 'click-hint';
+      hintSpan.textContent = 'Click to open detailed page';
+      
+      contentDiv.appendChild(tagSpan);
+      contentDiv.appendChild(titleElem);
+      contentDiv.appendChild(descPara);
+      contentDiv.appendChild(hintSpan);
+      
+      card.appendChild(imgDiv);
+      card.appendChild(contentDiv);
+      
+      gridContainer.appendChild(card);
+    });
+  }
+
+  // Additional micro-interaction: for any external link feeling, but not needed
+  console.log("Projects page ready — cards open new dedicated detail pages on click.");
+</script>
+</body>
+</html>

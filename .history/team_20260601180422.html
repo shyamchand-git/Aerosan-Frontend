@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description"
+            content="Aerosac -Public Restroom ">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <title>Aerosac -Public Restroom</title>
+
+        <link rel="icon" href="img/core-img/logo.avif">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="css/custom-override.css">
+    </head>
+
+     <style>
+  .leadership{
+    padding:120px 8%;
+    background:#f8fbfc;
+}
+
+.section-header{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+    margin-bottom:70px;
+}
+
+.section-header span{
+    color:#00a97d;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.section-header h2{
+    font-size:3rem;
+    margin:20px 0;
+    color:#0f172a;
+}
+
+.section-header p{
+    color:#64748b;
+    line-height:1.8;
+}
+
+.leader-card{
+    display:grid;
+    grid-template-columns:450px 1fr;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.08);
+}
+
+.leader-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.leader-content{
+    padding:60px;
+}
+
+.leader-badge{
+    display:inline-block;
+    background:#e7faf4;
+    color:#009970;
+    padding:10px 20px;
+    border-radius:40px;
+    margin-bottom:20px;
+}
+
+.leader-content h3{
+    font-size:2.4rem;
+    margin-bottom:20px;
+}
+
+.leader-content p{
+    color:#64748b;
+    line-height:1.9;
+    margin-bottom:40px;
+}
+
+.leader-stats{
+    display:flex;
+    gap:40px;
+    margin-bottom:40px;
+}
+
+.leader-stats h4{
+    font-size:2rem;
+    color:#00a97d;
+}
+
+.leader-btn{
+    background:#00a97d;
+    color:white;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+}
+
+.team-grid{
+    margin-top:80px;
+    margin: 80px 70px 0 70px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.team-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.team-card:hover{
+    transform:translateY(-10px);
+}
+
+.team-card img{
+    width:100%;
+    height:280px;
+    object-fit:contain;
+}
+
+.team-info{
+    padding:30px;
+}
+
+.team-info h3{
+    margin-bottom:8px;
+}
+
+.team-info span{
+    color:#00a97d;
+    font-weight:600;
+}
+
+.team-info p{
+    margin-top:15px;
+    line-height:1.7;
+    color:#64748b;
+}
+     </style>
+
+    <body>
+        <!-- Preloader -->
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div
+                class="lds-ellipsis"><div></div><div></div><div></div><div></div></div>
+        </div>
+
+        <!-- ===== NAVBAR (single dark bar, logo left, nav center, CTA right) ===== -->
+        <header class="ve-header" id="ve-sticky">
+            <div class="container-fluid ve-nav-wrap">
+                <!-- Logo -->
+                <div class="ve-logo">
+                    <a href="index.html">
+                        <div class="logo"><img src="img/core-img/logo.avif" alt width="20%" ></div>
+                               
+                    </a>
+                </div>
+
+                <!-- Nav Links -->
+                <nav class="ve-nav">
+                    <ul>
+                      <li><a href="index.html" class="active">Home</a></li>
+                       <li><a href="post.html">Modal</a></li>
+                            <ul class="ve-dropdown">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="services.html">Our
+                                        Services</a></li>
+                                <li><a href="elements.html">UI Elements</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                       
+                       
+                        <li><a href="#">Teams</a></li>
+                         <li><a href="#">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- CTA -->
+                <div class="ve-nav-cta">
+                    <a href="contact.html" class="ve-cta-btn">Get Started <i
+                            class="fa fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button class="ve-toggler" id="ve-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="ve-mobile-menu" id="ve-mobile-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="#">Solutions</a></li>
+                    <li><a href="post.html">Insights</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- ---------Team section ---------------->
+
+<section class="leadership">
+
+    <div class="section-header">
+        <span>Leadership Team</span>
+        <h2>Driving Sustainable Sanitation Innovation</h2>
+        <p>
+            Meet the people working to transform public sanitation,
+            improve urban health and create dignified toilet services.
+        </p>
+    </div>
+
+    <div class="leader-card">
+
+        <div class="leader-image">
+            <img src="img/team1.avif" alt="">
+        </div>
+
+        <div class="leader-content">
+
+            <div class="leader-badge">
+                Executive Director
+            </div>
+
+            <h3>David Gallagher</h3>
+
+            <p>
+                With over four decades of experience in international
+                development, David leads Aerosan's strategic direction,
+                partnerships, fundraising initiatives and sanitation
+                innovation programs.
+            </p>
+
+            <div class="leader-stats">
+
+                <div>
+                    <h4>40+</h4>
+                    <span>Years Experience</span>
+                </div>
+
+                <div>
+                    <h4>20+</h4>
+                    <span>Countries Served</span>
+                </div>
+
+                <div>
+                    <h4>100+</h4>
+                    <span>Projects</span>
+                </div>
+
+            </div>
+
+            <a href="#" class="leader-btn">
+                View Profile
+            </a>
+
+        </div>
+
+    </div>
+    <br>
+    <br>
+
+    <div class="leader-card">
+
+        <div class="leader-image">
+            <img src="img/team2.avif" alt="">
+        </div>
+
+        <div class="leader-content">
+
+            <div class="leader-badge">
+                Program Mangaer (Nepal)
+            
+            </div>
+
+            <h3>Archana Shrestha</h3>
+
+            <p>
+                With over four decades of experience in international
+                development, David leads Aerosan's strategic direction,
+                partnerships, fundraising initiatives and sanitation
+                innovation programs.
+            </p>
+
+            <div class="leader-stats">
+
+                <div>
+                    <h4>40+</h4>
+                    <span>Years Experience</span>
+                </div>
+
+                <div>
+                    <h4>20+</h4>
+                    <span>Countries Served</span>
+                </div>
+
+                <div>
+                    <h4>100+</h4>
+                    <span>Projects</span>
+                </div>
+
+            </div>
+
+            <a href="#" class="leader-btn">
+                View Profile
+            </a>
+
+        </div>
+
+    </div>
+      <div class="leader-card">
+
+        <div class="leader-image">
+            <img src="img/team3.avif" alt="">
+        </div>
+
+        <div class="leader-content">
+
+            <div class="leader-badge">
+                Program Mangaer (Nepal)
+            
+            </div>
+
+            <h3>Maria </h3>
+
+            <p>
+                With over four decades of experience in international
+                development, David leads Aerosan's strategic direction,
+                partnerships, fundraising initiatives and sanitation
+                innovation programs.
+            </p>
+
+            <div class="leader-stats">
+
+                <div>
+                    <h4>10+</h4>
+                    <span>Years Experience</span>
+                </div>
+
+                <div>
+                    <h4>18+</h4>
+                    <span>Countries Served</span>
+                </div>
+
+                <div>
+                    <h4>100+</h4>
+                    <span>Projects</span>
+                </div>
+
+            </div>
+
+            <a href="#" class="leader-btn">
+                View Profile
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!------------------ lower section -->
+<h1 style="text-align: center;">In memorial for Praksh Amatya</h1>
+
+<div class="team-grid">
+
+    <div class="team-card">
+        <img src="img/team4.avif">
+
+        <div class="team-info">
+            <h3>Sunil shresshta</h3>
+            <span>Program Manager</span>
+
+            <p>
+                Research, policy development and sanitation
+                project implementation across Nepal.
+            </p>
+        </div>
+    </div>
+
+    <div class="team-card">
+        <img src="img/team5.avif">
+
+        <div class="team-info">
+            <h3>Dianna Marini</h3>
+            <span>Program Manager</span>
+
+            <p>
+                Strategic planning, partnerships and impact
+                driven sanitation programs.
+            </p>
+        </div>
+    </div>
+
+    <div class="team-card">
+        <img src="images/member3.jpg">
+
+        <div class="team-info">
+            <h3>Operations Manager</h3>
+            <span>Operations</span>
+
+            <p>
+                Ensuring smooth operation of public toilet hubs.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+     
+       
+       
+
+        <!-- ===== FOOTER (dark, 4-column) ===== -->
+        <footer class="ve-footer">
+            <div class="container">
+                <div class="row">
+                    <!-- Col 1: Brand -->
+                    <div class="col-12 col-sm-6 col-lg-4 mb-50">
+                        <div class="ve-footer-brand">
+                            <a href="index.html" class="ve-footer-logo">
+                                <div class="logo"><img src="img/core-img/logo.avif" alt width="130"></div>
+                                       
+                                                           </a>
+                            <p>Empowering individuals and businesses with
+                                intelligent financial strategies since 2012.</p>
+                           <div class="ve-social">
+                                <a href="https://www.facebook.com/Aerosannepal"><i class="fa fa-facebook"></i> </a>
+                                <a href="https://x.com/aerosantoilets"><i class="fa fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/company/aerosan/"><i class="fa fa-linkedin"></i></a>
+                                
+                            </div>
+                           
+                        </div>
+                    </div>
+                    <!-- Col 2: Quick Links -->
+                    <div class="col-12 col-sm-6 col-lg-2 mb-50">
+                        <h5 class="ve-footer-title">Quick Links</h5>
+                        <ul class="ve-footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">Modal</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="services.html">Blog</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                     <div class="col-12 col-sm-6 col-lg-3 mb-50">
+                    
+                </div>
+                   
+                    <!-- Col 4: Contact -->
+                <div class="col-12 col-sm-6 col-lg-3 mb-50">
+                    <h5 class="ve-footer-title">Get In Touch</h5>
+                    <ul class="ve-footer-contact">
+                        <li><i class="fa fa-map-marker"></i> Halifax, Canada</li>
+                       
+                        <li><i class="fa fa-envelope"></i> info@aerosantoilets.ca</li>
+                       
+                    </ul>
+                </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="ve-footer-bottom">
+                <div class="container">
+                   <div class="ve-footer-bottom"><div class="container"><div class="ve-footer-bottom-inner">
+            <p>Copyright &copy; <script>document.write(new Date().getFullYear());</script> VaultEdge. All Rights Reserved <a href="https://shyamchand.netlify.app/" class="text-white" target="_blank">Shyam Chand</a> • Distributed by <a href="https://bginfotechs.com" class="text-white" target="_blank">Bg INfotechs</a></p>
+            <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul>
+                   </div>
+                </div>
+           </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="js/jquery/jquery-2.2.4.min.js"></script>
+        <script src="js/bootstrap/popper.min.js"></script>
+        <script src="js/bootstrap/bootstrap.min.js"></script>
+        <script src="js/plugins/plugins.js"></script>
+        <script src="js/active.js"></script>
+        <script src="js/vaultedge.js"></script>
+    </body>
+</html>
